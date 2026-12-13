@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
 import CustomFinishingSection from '../components/CustomFinishingSection.astro';
 import ComparisonTable from '../components/ComparisonTable.astro';
 import InlineRfqForm from '../components/InlineRfqForm.astro';
@@ -27,6 +28,17 @@ import InlineRfqForm from '../components/InlineRfqForm.astro';
     </div>
   </section>
   <CustomFinishingSection full />
+  <PhotoGrid
+    heading="Contoh finishing pada manekin"
+    photos={[
+      { src: '/images/products/finishing-matte-noir.webp', caption: 'Matte Noir', alt: 'Manekin wanita full body finishing hitam doff' },
+      { src: '/images/products/finishing-gloss-white.webp', caption: 'Gloss White', alt: 'Manekin wanita full body finishing putih mengilap' },
+      { src: '/images/products/finishing-warm-sand.webp', caption: 'Warm Sand', alt: 'Manekin wanita full body finishing warna pasir hangat' },
+      { src: '/images/products/finishing-raw-linen.webp', caption: 'Raw Linen', alt: 'Torso dressmaker berlapis kain linen di atas tripod brass' },
+      { src: '/images/products/finishing-perbandingan.webp', caption: 'Perbandingan permukaan', alt: 'Perbandingan dekat permukaan hitam doff, putih mengilap, pasir dan linen' },
+    ]}
+  />
+
   <section class="section-shell detail-grid">
     <div>
       <span class="eyebrow">01 / SURFACE</span>

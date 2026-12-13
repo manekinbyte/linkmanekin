@@ -1,0 +1,62 @@
+---
+import SiteImage from './SiteImage.astro';
+
+interface Props {
+  heading: string;
+  photos: { src: string; alt: string; caption: string }[];
+}
+
+const { heading, photos } = Astro.props;
+---
+
+<section class="section-shell photo-grid" aria-label={heading}>
+  <h2>{heading}</h2>
+  <div class="photo-grid-items">
+    {photos.map(({ src, alt, caption }) => (
+      <figure>
+        <SiteImage src={src} width={1086} sizes="(max-width: 768px) 50vw, 300px" alt={alt} loading="lazy" decoding="async" />
+        <figcaption>{caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <p class="photo-grid-note">Gambar ilustrasi. Bentuk, ukuran dan warna produk dikonfirmasi sebelum pemesanan.</p>
+</section>
+
+<style>
+  .photo-grid {
+    padding-block: clamp(32px, 5vw, 72px);
+  }
+
+  .photo-grid h2 {
+    margin-bottom: 24px;
+  }
+
+  .photo-grid-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(45%, 15rem), 1fr));
+    gap: 20px 16px;
+  }
+
+  .photo-grid figure {
+    margin: 0;
+  }
+
+  .photo-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .photo-grid figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .photo-grid-note {
+    margin-top: 16px;
+    font-size: 13px;
+    opacity: 0.7;
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
 import ComparisonTable from '../components/ComparisonTable.astro';
 import InlineRfqForm from '../components/InlineRfqForm.astro';
 import MannequinCatalog from '../components/MannequinCatalog.astro';
@@ -69,6 +70,16 @@ const faqSchema = JSON.stringify({
   <div class="sports-banner buying-banner">
     <SiteImage src="/images/lookbook/modern-boutique-mannequin-display-4.png" width={1280} alt="Referensi penataan manekin dan busana di butik" loading="lazy" decoding="async" />
   </div>
+
+  <PhotoGrid
+    heading="Contoh display hijab dan gamis"
+    photos={[
+      { src: '/images/products/hijab-gamis-sage-depan.webp', caption: 'Gamis dan hijab, tampak depan', alt: 'Manekin full body memakai gamis hijau sage dan hijab krem, tampak depan' },
+      { src: '/images/products/hijab-gamis-sage-serong.webp', caption: 'Gamis dan hijab, tampak serong', alt: 'Manekin full body memakai gamis hijau sage dan hijab krem, tampak serong' },
+      { src: '/images/products/hijab-abaya-cokelat.webp', caption: 'Abaya terbuka', alt: 'Manekin full body memakai hijab hitam dan abaya cokelat terbuka' },
+      { src: '/images/products/hijab-setengah-badan.webp', caption: 'Setengah badan untuk hijab', alt: 'Manekin setengah badan memakai hijab krem di atas dudukan brass' },
+    ]}
+  />
 
   <section class="section-shell detail-grid buying-details" aria-label="Panduan memilih dan memesan">
     <div>

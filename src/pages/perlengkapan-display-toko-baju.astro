@@ -2,6 +2,7 @@
 import SiteImage from '../components/SiteImage.astro';
 import InlineRfqForm from '../components/InlineRfqForm.astro';
 import Layout from '../layouts/Layout.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
 import '../styles/display-solutions.css';
 
 const phone = '628567840534';
@@ -172,6 +173,19 @@ const faqSchema = JSON.stringify({
         </figure>
       </article>
     </section>
+
+    <PhotoGrid
+      heading="Contoh hanger, gawangan dan rak"
+      photos={[
+        { src: '/images/products/hanger-kayu-gawang.webp', caption: 'Hanger kayu', alt: 'Tiga hanger kayu dengan kait brass di gawang hitam' },
+        { src: '/images/products/hanger-jepit-celana.webp', caption: 'Hanger jepit celana', alt: 'Dua hanger jepit celana berbahan kayu' },
+        { src: '/images/products/hanger-jas.webp', caption: 'Hanger jas', alt: 'Hanger jas kayu dengan bahu lebar' },
+        { src: '/images/products/gawangan-hitam-kosong.webp', caption: 'Gawangan hitam', alt: 'Gawangan baju besi hitam doff tanpa pakaian' },
+        { src: '/images/products/gawangan-hitam-isi.webp', caption: 'Gawangan hitam terisi', alt: 'Gawangan baju hitam berisi delapan pakaian di hanger kayu' },
+        { src: '/images/products/gawangan-brass.webp', caption: 'Gawangan warna brass', alt: 'Gawangan warna brass dengan alas kayu berisi gamis' },
+        { src: '/images/products/rak-susun.webp', caption: 'Rak susun', alt: 'Rak susun rangka hitam dan papan kayu berisi pakaian lipat' },
+      ]}
+    />
 
     <section class="ds-lookbook" aria-labelledby="lookbook-title">
       <div class="ds-shell">
