@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildQuote, whatsappUrl } from '../src/lib/quote.mjs';
+import { buildQuote, whatsappUrl, withAdsRef } from '../src/lib/quote.mjs';
 const catalog = [
   { id: 'SP-01', name: 'The Sprinter' },
   { id: 'DR-01', name: 'The Atelier' },
@@ -44,4 +44,23 @@ test('chooses a contact when number is absent and rejects malformed configured n
   assert.equal(new URL(whatsappUrl('Halo')).pathname, '/');
   for (const phone of ['+62812', 'javascript:alert(1)', '08123456789', '123'])
     assert.throws(() => whatsappUrl('Halo', phone));
+});
+
+test('withAdsRef appends the last 8 characters of gclid to a WhatsApp link message', () => {
+  const url = withAdsRef(whatsappUrl('Halo, tanya manekin & harga', '628567840534'), 'Cj0KCQiAabc12345678');
+  const parsed = new URL(url);
+  assert.equal(parsed.pathname, '/628567840534');
+  assert.equal(parsed.searchParams.get('text'), 'Halo, tanya manekin & harga\nRef Iklan: 12345678');
+});
+
+test('withAdsRef keeps the link unchanged without gclid or when a ref already exists', () => {
+  const plain = whatsappUrl('Halo', '628567840534');
+  assert.equal(withAdsRef(plain, undefined), plain);
+  const tagged = whatsappUrl('Halo\n[Ref Iklan: abcdefgh]', '628567840534');
+  assert.equal(withAdsRef(tagged, 'zzzz12345678'), tagged);
+});
+
+test('withAdsRef gives a greeting to a WhatsApp link that has no message', () => {
+  const url = withAdsRef('https://wa.me/628567840534', 'abc12345678');
+  assert.equal(new URL(url).searchParams.get('text'), 'Halo Link Manekin, saya ingin bertanya.\nRef Iklan: 12345678');
 });

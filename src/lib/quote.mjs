@@ -35,3 +35,16 @@ export function whatsappUrl(message, phone = '') {
     );
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
+
+/** Tag a wa.me link with the ad click it came from, so a chat can be matched to it. */
+export function withAdsRef(url, gclid) {
+  if (!gclid) return url;
+  const parsed = new URL(url);
+  const message =
+    parsed.searchParams.get('text') || 'Halo Link Manekin, saya ingin bertanya.';
+  if (message.includes('Ref Iklan:')) return url;
+  return whatsappUrl(
+    `${message}\nRef Iklan: ${gclid.slice(-8)}`,
+    parsed.pathname.slice(1),
+  );
+}

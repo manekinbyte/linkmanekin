@@ -1,4 +1,4 @@
-import { whatsappUrl } from '../lib/quote.mjs';
+import { whatsappUrl, withAdsRef } from '../lib/quote.mjs';
 
 interface AdsWindow extends Window {
   dataLayer?: Record<string, unknown>[];
@@ -138,6 +138,8 @@ document.addEventListener('click', (event) => {
   const anchor = event.target.closest<HTMLAnchorElement>('a[href]');
   if (!anchor) return;
   if (anchor.hostname === 'wa.me' && !anchor.hasAttribute('data-tracked-lead')) {
+    // Runs before the browser follows the link, so the new href is the one opened.
+    anchor.href = withAdsRef(anchor.href, attribution.gclid);
     pushWhatsAppLeadEvent({
       lead_source: 'wa_link',
       link_url: anchor.href,
