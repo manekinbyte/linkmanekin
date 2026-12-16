@@ -42,7 +42,7 @@ export const DEFAULT_HOMEPAGE_CONFIG = {
         id: "CS-01",
         eyebrow: "CS-01 / WOMEN'S RETAIL",
         title: "The Muse",
-        meta: "Warm Sand · Fiberglass Reinforced",
+        meta: "Matte White · Fiberglass Reinforced",
         href: "/manekin-wanita/",
         image: "/images/photos/mannequin-muse.webp",
         imageAlt: "CS-01 The Muse, manekin wanita untuk butik dan retail"
@@ -51,7 +51,7 @@ export const DEFAULT_HOMEPAGE_CONFIG = {
         id: "CS-02",
         eyebrow: "CS-02 / MEN'S RETAIL",
         title: "The Essential",
-        meta: "Matte Noir · Polyethylene",
+        meta: "Matte White · Fiberglass Reinforced",
         href: "/manekin-pria/",
         image: "/images/photos/mannequin-essential.webp",
         imageAlt: "CS-02 The Essential, manekin pria untuk menswear dan distro"
@@ -74,7 +74,7 @@ export const DEFAULT_HOMEPAGE_CONFIG = {
       eyebrow: "SP-01 / SPORTS",
       title: "The Sprinter",
       description: "Pose lari untuk menampilkan gerak, siluet, dan potongan activewear.",
-      spec: "Fiberglass Reinforced · Matte Noir",
+      spec: "Fiberglass Reinforced · Matte White",
       linkLabel: "Lihat sports mannequin",
       href: "/sports-mannequin/",
       image: "/images/photos/mannequin-sprinter.webp",
@@ -89,7 +89,7 @@ export const DEFAULT_HOMEPAGE_CONFIG = {
         spec: "Pinstickable Foam · Raw Linen",
         linkLabel: "Lihat manekin jahit",
         href: "/manekin-jahit/",
-        image: "/images/dressmaker-couture.svg",
+        image: "/images/photos/dressmaker-couture.webp",
         imageAlt: "DR-01 The Atelier, dressmaker mannequin untuk draping dan fitting"
       },
       {
@@ -97,7 +97,7 @@ export const DEFAULT_HOMEPAGE_CONFIG = {
         eyebrow: "CS-01 / WOMEN'S RETAIL",
         title: "The Muse",
         description: "Postur tenang untuk butik, womenswear, layering, dan window display.",
-        spec: "Fiberglass Reinforced · Warm Sand",
+        spec: "Fiberglass Reinforced · Matte White",
         linkLabel: "Lihat manekin wanita",
         href: "/manekin-wanita/",
         image: "/images/photos/mannequin-muse.webp",
@@ -140,7 +140,7 @@ export const DEFAULT_HOMEPAGE_CONFIG = {
       "CS-02"
     ],
     showToolbar: true,
-    note: "Visual merupakan studi bentuk. Dimensi referensi; konfirmasi ukuran dan ketersediaan dengan studio saat pemesanan."
+    note: "Foto produk asli koleksi Link Manekin. Dimensi referensi; konfirmasi ukuran, finishing, dan stok dengan studio saat pemesanan."
   },
   finishing: {
     annotation: "SURFACE STUDIES / 01—03",
@@ -223,7 +223,7 @@ export const DEFAULT_HOMEPAGE_CONFIG = {
         image: "/images/lookbook/modern-mannequin-retail-moodboard.png",
         title: "Retail Fixtures Pairing",
         concept: "FIXTURES & DISPLAY SYSTEM",
-        description: "Penyelarasan antara hanger kayu natural, gawangan knock-down, dan manekin dalam satu ekosistem toko.",
+        description: "Penyelarasan antara stand gantry linen, display kepala cermin, dan dudukan display kayu dalam satu ekosistem toko.",
         orientation: "landscape" as "portrait" | "landscape"
       },
       {

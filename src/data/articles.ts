@@ -31,7 +31,7 @@ export const articles: Article[] = [
     dateModified: '2026-10-06T02:00:00+07:00',
     readingTime: '6 menit',
     image: '/images/photos/mannequin-muse.webp',
-    imageAlt: 'Ilustrasi manekin fashion butik dengan proporsi untuk display retail',
+    imageAlt: 'Foto manekin fashion butik full-body putih matte dengan proporsi untuk display retail',
     ogImage: '/images/lookbook/modern-boutique-mannequin-display-4.png',
     intro:
       'Manekin yang tepat tidak harus menjadi objek paling mencolok di toko. Tugas utamanya adalah membantu busana terbaca dengan cepat, menjaga proporsi, dan memperkuat karakter visual merchandising.',
@@ -78,8 +78,8 @@ export const articles: Article[] = [
     datePublished: '2026-10-05T09:10:00+07:00',
     dateModified: '2026-10-06T02:00:00+07:00',
     readingTime: '5 menit',
-    image: '/images/sports-wide.svg',
-    imageAlt: 'Ilustrasi manekin sports dengan pose dinamis untuk activewear',
+    image: '/images/photos/sports-wide.webp',
+    imageAlt: 'Foto studi manekin sports dengan pose dinamis untuk activewear',
     ogImage: '/images/lookbook/urban-techwear-mannequin-display.png',
     intro:
       'Pada kategori sportswear, pose adalah bagian dari storytelling produk. Gerak yang salah dapat membuat busana terlihat kaku; pose yang tepat membantu pelanggan langsung membaca fungsi koleksi.',
@@ -118,8 +118,8 @@ export const articles: Article[] = [
     datePublished: '2026-10-05T09:20:00+07:00',
     dateModified: '2026-10-06T02:00:00+07:00',
     readingTime: '5 menit',
-    image: '/images/dressmaker-couture.svg',
-    imageAlt: 'Ilustrasi dressmaker mannequin berlapis linen untuk atelier dan draping',
+    image: '/images/photos/dressmaker-couture.webp',
+    imageAlt: 'Foto dressmaker mannequin berlapis linen dengan stand besi untuk atelier dan draping',
     ogImage: '/images/lookbook/mannequin-lookbook-warm-retail-collage.png',
     intro:
       'Dressmaker mannequin adalah alat kerja, bukan hanya display. Pemilihan torso yang tepat membantu proses draping, fitting visual, penyusunan proporsi, dan presentasi hasil jahit.',
@@ -159,7 +159,7 @@ export const articles: Article[] = [
     dateModified: '2026-10-06T02:00:00+07:00',
     readingTime: '4 menit',
     image: '/images/photos/mannequin-essential.webp',
-    imageAlt: 'Ilustrasi manekin butik dengan studi finishing untuk ruang retail',
+    imageAlt: 'Foto manekin full-body pria matte white dengan studi finishing untuk ruang retail',
     ogImage: '/images/lookbook/modern-mannequin-retail-moodboard.png',
     intro:
       'Finishing memengaruhi bagaimana manekin berinteraksi dengan cahaya, pakaian, dan elemen interior di sekitarnya. Pilihan terbaik bukan selalu yang paling mencolok.',

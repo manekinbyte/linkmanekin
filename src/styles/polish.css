@@ -458,3 +458,41 @@ details:not([open]) > :not(summary) {
   }
 }
 
+/* Reserve padding so rotated diagonal arrows stay inside inline CTA boxes and separate catalog quote triggers from product photo buttons. */
+.site-header .header-quote,
+.collection-story-link,
+.section-heading .inline-link {
+  padding-inline-end: 8px;
+}
+
+.section-heading {
+  padding-inline-end: 6px;
+}
+
+.catalog-section .product-image {
+  aspect-ratio: auto;
+  padding-bottom: 68px;
+}
+
+.catalog-section .image-button {
+  aspect-ratio: 0.75;
+  height: auto;
+}
+
+.catalog-section .image-button img {
+  aspect-ratio: inherit;
+}
+
+.catalog-section .product-plus {
+  width: 48px;
+  height: 48px;
+}
+
+@media (max-width: 768px) {
+  .catalog-section .product-plus {
+    width: 48px;
+    height: 48px;
+    right: 10px;
+    bottom: 10px;
+  }
+}

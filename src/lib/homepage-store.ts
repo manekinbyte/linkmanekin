@@ -17,7 +17,7 @@ const maxCachedMedia = 12;
 
 const builtInMedia = [...new Set([
   ...products.map(product => product.image),
-  '/images/showroom-hero.svg',
+  '/images/photos/mannequin-muse.webp',
   ...DEFAULT_HOMEPAGE_CONFIG.lookbook.items.map(item => item.image),
 ])];
 

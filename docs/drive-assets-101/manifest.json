@@ -1,0 +1,1012 @@
+[
+  {
+    "index": 1,
+    "sku": "LMI-AGL-877",
+    "file": "001_LMI-AGL-877.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\001_LMI-AGL-877.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 152238
+  },
+  {
+    "index": 2,
+    "sku": "LMI-AKP-609",
+    "file": "002_LMI-AKP-609.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\002_LMI-AKP-609.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 150559
+  },
+  {
+    "index": 3,
+    "sku": "LMI-AMR-461",
+    "file": "003_LMI-AMR-461.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\003_LMI-AMR-461.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 153498
+  },
+  {
+    "index": 4,
+    "sku": "LMI-ANX-861",
+    "file": "004_LMI-ANX-861.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\004_LMI-ANX-861.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 138582
+  },
+  {
+    "index": 5,
+    "sku": "LMI-ATQ-677",
+    "file": "005_LMI-ATQ-677.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\005_LMI-ATQ-677.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 139199
+  },
+  {
+    "index": 6,
+    "sku": "LMI-AZQ-936",
+    "file": "006_LMI-AZQ-936.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\006_LMI-AZQ-936.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 168157
+  },
+  {
+    "index": 7,
+    "sku": "LMI-BFN-155",
+    "file": "007_LMI-BFN-155.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\007_LMI-BFN-155.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 191925
+  },
+  {
+    "index": 8,
+    "sku": "LMI-BIO-300",
+    "file": "008_LMI-BIO-300.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\008_LMI-BIO-300.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 109757
+  },
+  {
+    "index": 9,
+    "sku": "LMI-BKO-995",
+    "file": "009_LMI-BKO-995.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\009_LMI-BKO-995.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 106753
+  },
+  {
+    "index": 10,
+    "sku": "LMI-BOG-776",
+    "file": "010_LMI-BOG-776.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\010_LMI-BOG-776.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 102057
+  },
+  {
+    "index": 11,
+    "sku": "LMI-BON-237",
+    "file": "011_LMI-BON-237.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\011_LMI-BON-237.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 106879
+  },
+  {
+    "index": 12,
+    "sku": "LMI-BWQ-496",
+    "file": "012_LMI-BWQ-496.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\012_LMI-BWQ-496.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 164557
+  },
+  {
+    "index": 13,
+    "sku": "LMI-CAD-703",
+    "file": "013_LMI-CAD-703.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\013_LMI-CAD-703.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 143468
+  },
+  {
+    "index": 14,
+    "sku": "LMI-CAX-503",
+    "file": "014_LMI-CAX-503.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\014_LMI-CAX-503.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 147591
+  },
+  {
+    "index": 15,
+    "sku": "LMI-CBJ-822",
+    "file": "015_LMI-CBJ-822.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\015_LMI-CBJ-822.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 144508
+  },
+  {
+    "index": 16,
+    "sku": "LMI-CBN-464",
+    "file": "016_LMI-CBN-464.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\016_LMI-CBN-464.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 130644
+  },
+  {
+    "index": 17,
+    "sku": "LMI-CGY-176",
+    "file": "017_LMI-CGY-176.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\017_LMI-CGY-176.jpg",
+    "width": 644,
+    "height": 800,
+    "aspect": 0.805,
+    "bytes": 77058
+  },
+  {
+    "index": 18,
+    "sku": "LMI-CJT-142",
+    "file": "018_LMI-CJT-142.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\018_LMI-CJT-142.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 165418
+  },
+  {
+    "index": 19,
+    "sku": "LMI-CKN-604",
+    "file": "019_LMI-CKN-604.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\019_LMI-CKN-604.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 138331
+  },
+  {
+    "index": 20,
+    "sku": "LMI-CLO-857",
+    "file": "020_LMI-CLO-857.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\020_LMI-CLO-857.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 95776
+  },
+  {
+    "index": 21,
+    "sku": "LMI-COU-778",
+    "file": "021_LMI-COU-778.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\021_LMI-COU-778.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 113654
+  },
+  {
+    "index": 22,
+    "sku": "LMI-CRY-803",
+    "file": "022_LMI-CRY-803.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\022_LMI-CRY-803.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 149682
+  },
+  {
+    "index": 23,
+    "sku": "LMI-CSO-012",
+    "file": "023_LMI-CSO-012.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\023_LMI-CSO-012.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 107014
+  },
+  {
+    "index": 24,
+    "sku": "LMI-CUC-507",
+    "file": "024_LMI-CUC-507.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\024_LMI-CUC-507.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 93230
+  },
+  {
+    "index": 25,
+    "sku": "LMI-CUG-636",
+    "file": "025_LMI-CUG-636.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\025_LMI-CUG-636.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 87708
+  },
+  {
+    "index": 26,
+    "sku": "LMI-DBS-909",
+    "file": "026_LMI-DBS-909.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\026_LMI-DBS-909.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 96827
+  },
+  {
+    "index": 27,
+    "sku": "LMI-DJQ-672",
+    "file": "027_LMI-DJQ-672.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\027_LMI-DJQ-672.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 100401
+  },
+  {
+    "index": 28,
+    "sku": "LMI-DMJ-857",
+    "file": "028_LMI-DMJ-857.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\028_LMI-DMJ-857.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 103772
+  },
+  {
+    "index": 29,
+    "sku": "LMI-DNN-881",
+    "file": "029_LMI-DNN-881.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\029_LMI-DNN-881.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 106079
+  },
+  {
+    "index": 30,
+    "sku": "LMI-DPP-853",
+    "file": "030_LMI-DPP-853.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\030_LMI-DPP-853.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 99593
+  },
+  {
+    "index": 31,
+    "sku": "LMI-DPS-298",
+    "file": "031_LMI-DPS-298.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\031_LMI-DPS-298.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 106680
+  },
+  {
+    "index": 32,
+    "sku": "LMI-EPD-335",
+    "file": "032_LMI-EPD-335.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\032_LMI-EPD-335.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 111085
+  },
+  {
+    "index": 33,
+    "sku": "LMI-EQN-284",
+    "file": "033_LMI-EQN-284.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\033_LMI-EQN-284.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 116268
+  },
+  {
+    "index": 34,
+    "sku": "LMI-EUF-706",
+    "file": "034_LMI-EUF-706.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\034_LMI-EUF-706.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 119712
+  },
+  {
+    "index": 35,
+    "sku": "LMI-EVK-436",
+    "file": "035_LMI-EVK-436.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\035_LMI-EVK-436.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 122076
+  },
+  {
+    "index": 36,
+    "sku": "LMI-EXH-293",
+    "file": "036_LMI-EXH-293.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\036_LMI-EXH-293.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 114524
+  },
+  {
+    "index": 37,
+    "sku": "LMI-FEZ-433",
+    "file": "037_LMI-FEZ-433.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\037_LMI-FEZ-433.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 140387
+  },
+  {
+    "index": 38,
+    "sku": "LMI-FWP-587",
+    "file": "038_LMI-FWP-587.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\038_LMI-FWP-587.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 140387
+  },
+  {
+    "index": 39,
+    "sku": "LMI-FWX-142",
+    "file": "039_LMI-FWX-142.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\039_LMI-FWX-142.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 162065
+  },
+  {
+    "index": 40,
+    "sku": "LMI-GBK-920",
+    "file": "040_LMI-GBK-920.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\040_LMI-GBK-920.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 162065
+  },
+  {
+    "index": 41,
+    "sku": "LMI-GBP-807",
+    "file": "041_LMI-GBP-807.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\041_LMI-GBP-807.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 108829
+  },
+  {
+    "index": 42,
+    "sku": "LMI-GHD-486",
+    "file": "042_LMI-GHD-486.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\042_LMI-GHD-486.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 108554
+  },
+  {
+    "index": 43,
+    "sku": "LMI-GKY-491",
+    "file": "043_LMI-GKY-491.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\043_LMI-GKY-491.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 124175
+  },
+  {
+    "index": 44,
+    "sku": "LMI-GOG-340",
+    "file": "044_LMI-GOG-340.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\044_LMI-GOG-340.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 124741
+  },
+  {
+    "index": 45,
+    "sku": "LMI-GPC-837",
+    "file": "045_LMI-GPC-837.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\045_LMI-GPC-837.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 101470
+  },
+  {
+    "index": 46,
+    "sku": "LMI-GYW-534",
+    "file": "046_LMI-GYW-534.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\046_LMI-GYW-534.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 101470
+  },
+  {
+    "index": 47,
+    "sku": "LMI-HCF-006",
+    "file": "047_LMI-HCF-006.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\047_LMI-HCF-006.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 113823
+  },
+  {
+    "index": 48,
+    "sku": "LMI-HDQ-734",
+    "file": "048_LMI-HDQ-734.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\048_LMI-HDQ-734.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 126876
+  },
+  {
+    "index": 49,
+    "sku": "LMI-HKP-021",
+    "file": "049_LMI-HKP-021.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\049_LMI-HKP-021.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 123784
+  },
+  {
+    "index": 50,
+    "sku": "LMI-HLD-426",
+    "file": "050_LMI-HLD-426.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\050_LMI-HLD-426.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 126771
+  },
+  {
+    "index": 51,
+    "sku": "LMI-HYU-126",
+    "file": "051_LMI-HYU-126.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\051_LMI-HYU-126.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 101049
+  },
+  {
+    "index": 52,
+    "sku": "LMI-IAN-890",
+    "file": "052_LMI-IAN-890.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\052_LMI-IAN-890.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 100508
+  },
+  {
+    "index": 53,
+    "sku": "LMI-IDA-120",
+    "file": "053_LMI-IDA-120.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\053_LMI-IDA-120.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 96524
+  },
+  {
+    "index": 54,
+    "sku": "LMI-IDY-586",
+    "file": "054_LMI-IDY-586.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\054_LMI-IDY-586.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 96195
+  },
+  {
+    "index": 55,
+    "sku": "LMI-IEK-497",
+    "file": "055_LMI-IEK-497.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\055_LMI-IEK-497.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 105857
+  },
+  {
+    "index": 56,
+    "sku": "LMI-IGM-799",
+    "file": "056_LMI-IGM-799.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\056_LMI-IGM-799.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 106104
+  },
+  {
+    "index": 57,
+    "sku": "LMI-IGR-473",
+    "file": "057_LMI-IGR-473.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\057_LMI-IGR-473.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 98455
+  },
+  {
+    "index": 58,
+    "sku": "LMI-III-186",
+    "file": "058_LMI-III-186.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\058_LMI-III-186.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 98047
+  },
+  {
+    "index": 59,
+    "sku": "LMI-IIM-501",
+    "file": "059_LMI-IIM-501.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\059_LMI-IIM-501.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 95508
+  },
+  {
+    "index": 60,
+    "sku": "LMI-INI-929",
+    "file": "060_LMI-INI-929.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\060_LMI-INI-929.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 97402
+  },
+  {
+    "index": 61,
+    "sku": "LMI-INT-058",
+    "file": "061_LMI-INT-058.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\061_LMI-INT-058.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 98484
+  },
+  {
+    "index": 62,
+    "sku": "LMI-JFS-478",
+    "file": "062_LMI-JFS-478.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\062_LMI-JFS-478.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 99964
+  },
+  {
+    "index": 63,
+    "sku": "LMI-JGK-225",
+    "file": "063_LMI-JGK-225.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\063_LMI-JGK-225.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 96695
+  },
+  {
+    "index": 64,
+    "sku": "LMI-JJT-654",
+    "file": "064_LMI-JJT-654.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\064_LMI-JJT-654.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 105874
+  },
+  {
+    "index": 65,
+    "sku": "LMI-JJU-027",
+    "file": "065_LMI-JJU-027.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\065_LMI-JJU-027.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 104983
+  },
+  {
+    "index": 66,
+    "sku": "LMI-JLE-055",
+    "file": "066_LMI-JLE-055.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\066_LMI-JLE-055.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 112011
+  },
+  {
+    "index": 67,
+    "sku": "LMI-JNZ-258",
+    "file": "067_LMI-JNZ-258.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\067_LMI-JNZ-258.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 105348
+  },
+  {
+    "index": 68,
+    "sku": "LMI-JVX-354",
+    "file": "068_LMI-JVX-354.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\068_LMI-JVX-354.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 110752
+  },
+  {
+    "index": 69,
+    "sku": "LMI-JZC-148",
+    "file": "069_LMI-JZC-148.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\069_LMI-JZC-148.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 101028
+  },
+  {
+    "index": 70,
+    "sku": "LMI-JZE-765",
+    "file": "070_LMI-JZE-765.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\070_LMI-JZE-765.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 100303
+  },
+  {
+    "index": 71,
+    "sku": "LMI-KBS-678",
+    "file": "071_LMI-KBS-678.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\071_LMI-KBS-678.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 98569
+  },
+  {
+    "index": 72,
+    "sku": "LMI-KVX-899",
+    "file": "072_LMI-KVX-899.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\072_LMI-KVX-899.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 107240
+  },
+  {
+    "index": 73,
+    "sku": "LMI-KYJ-754",
+    "file": "073_LMI-KYJ-754.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\073_LMI-KYJ-754.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 102506
+  },
+  {
+    "index": 74,
+    "sku": "LMI-LCX-568",
+    "file": "074_LMI-LCX-568.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\074_LMI-LCX-568.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 108213
+  },
+  {
+    "index": 75,
+    "sku": "LMI-LIP-695",
+    "file": "075_LMI-LIP-695.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\075_LMI-LIP-695.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 106045
+  },
+  {
+    "index": 76,
+    "sku": "LMI-LQB-410",
+    "file": "076_LMI-LQB-410.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\076_LMI-LQB-410.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 108983
+  },
+  {
+    "index": 77,
+    "sku": "LMI-MDN-769",
+    "file": "077_LMI-MDN-769.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\077_LMI-MDN-769.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 96508
+  },
+  {
+    "index": 78,
+    "sku": "LMI-MDU-816",
+    "file": "078_LMI-MDU-816.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\078_LMI-MDU-816.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 95633
+  },
+  {
+    "index": 79,
+    "sku": "LMI-MFX-642",
+    "file": "079_LMI-MFX-642.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\079_LMI-MFX-642.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 104587
+  },
+  {
+    "index": 80,
+    "sku": "LMI-MGI-967",
+    "file": "080_LMI-MGI-967.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\080_LMI-MGI-967.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 102570
+  },
+  {
+    "index": 81,
+    "sku": "LMI-MOA-227",
+    "file": "081_LMI-MOA-227.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\081_LMI-MOA-227.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 95513
+  },
+  {
+    "index": 82,
+    "sku": "LMI-MOU-841",
+    "file": "082_LMI-MOU-841.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\082_LMI-MOU-841.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 94785
+  },
+  {
+    "index": 83,
+    "sku": "LMI-MPE-317",
+    "file": "083_LMI-MPE-317.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\083_LMI-MPE-317.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 112225
+  },
+  {
+    "index": 84,
+    "sku": "LMI-MWL-302",
+    "file": "084_LMI-MWL-302.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\084_LMI-MWL-302.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 114839
+  },
+  {
+    "index": 85,
+    "sku": "LMI-MWS-391",
+    "file": "085_LMI-MWS-391.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\085_LMI-MWS-391.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 108666
+  },
+  {
+    "index": 86,
+    "sku": "LMI-MZW-703",
+    "file": "086_LMI-MZW-703.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\086_LMI-MZW-703.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 108902
+  },
+  {
+    "index": 87,
+    "sku": "LMI-NCH-039",
+    "file": "087_LMI-NCH-039.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\087_LMI-NCH-039.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 94209
+  },
+  {
+    "index": 88,
+    "sku": "LMI-NKA-177",
+    "file": "088_LMI-NKA-177.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\088_LMI-NKA-177.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 97774
+  },
+  {
+    "index": 89,
+    "sku": "LMI-NMB-362",
+    "file": "089_LMI-NMB-362.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\089_LMI-NMB-362.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 144236
+  },
+  {
+    "index": 90,
+    "sku": "LMI-NNU-278",
+    "file": "090_LMI-NNU-278.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\090_LMI-NNU-278.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 145735
+  },
+  {
+    "index": 91,
+    "sku": "LMI-NNW-495",
+    "file": "091_LMI-NNW-495.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\091_LMI-NNW-495.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 134007
+  },
+  {
+    "index": 92,
+    "sku": "LMI-NQE-521",
+    "file": "092_LMI-NQE-521.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\092_LMI-NQE-521.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 135415
+  },
+  {
+    "index": 93,
+    "sku": "LMI-NSE-622",
+    "file": "093_LMI-NSE-622.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\093_LMI-NSE-622.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 136689
+  },
+  {
+    "index": 94,
+    "sku": "LMI-NUO-785",
+    "file": "094_LMI-NUO-785.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\094_LMI-NUO-785.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 137885
+  },
+  {
+    "index": 95,
+    "sku": "LMI-NVV-572",
+    "file": "095_LMI-NVV-572.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\095_LMI-NVV-572.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 140981
+  },
+  {
+    "index": 96,
+    "sku": "LMI-NWJ-192",
+    "file": "096_LMI-NWJ-192.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\096_LMI-NWJ-192.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 143700
+  },
+  {
+    "index": 97,
+    "sku": "LMI-NWQ-003",
+    "file": "097_LMI-NWQ-003.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\097_LMI-NWQ-003.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 102542
+  },
+  {
+    "index": 98,
+    "sku": "LMI-NXC-697",
+    "file": "098_LMI-NXC-697.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\098_LMI-NXC-697.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 106220
+  },
+  {
+    "index": 99,
+    "sku": "LMI-OCH-430",
+    "file": "099_LMI-OCH-430.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\099_LMI-OCH-430.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 86861
+  },
+  {
+    "index": 100,
+    "sku": "LMI-OIO-739",
+    "file": "100_LMI-OIO-739.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\100_LMI-OIO-739.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 80430
+  },
+  {
+    "index": 101,
+    "sku": "LMI-OMU-595",
+    "file": "101_LMI-OMU-595.jpg",
+    "path": "C:\\Users\\Lenovo\\.gemini\\antigravity-cli\\brain\\3a2ea4cb-8ccb-4fc2-9f26-016a2b05639f\\scratch\\linkmanekin_drive\\extracted\\101_LMI-OMU-595.jpg",
+    "width": 640,
+    "height": 800,
+    "aspect": 0.8,
+    "bytes": 68951
+  }
+]

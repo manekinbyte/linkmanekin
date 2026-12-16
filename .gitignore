@@ -28,3 +28,5 @@ graphify-out/
 !.env.example
 .npm-cache/
 .vercel
+.runtime/
+
