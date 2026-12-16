@@ -237,30 +237,48 @@ const dialogObserver = new MutationObserver(() => {
 document.querySelectorAll<HTMLElement>('[data-catalog]').forEach((catalog) => {
   const filters = catalog.querySelectorAll<HTMLButtonElement>('[data-filter]');
   const cards = catalog.querySelectorAll<HTMLElement>('[data-category]');
-  function filter(category: string) {
+  const searchInput = catalog.querySelector<HTMLInputElement>('[data-catalog-search]');
+  const emptyState = catalog.querySelector<HTMLElement>('[data-catalog-empty]');
+  let activeCategory = 'Semua';
+
+  function applyFilters() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
     let count = 0;
     cards.forEach((card) => {
-      card.hidden = category !== 'Semua' && card.dataset.category !== category;
+      const categoryMatch =
+        activeCategory === 'Semua' || card.dataset.category === activeCategory;
+      const searchMatch =
+        !query || (card.dataset.searchText || '').includes(query);
+      card.hidden = !(categoryMatch && searchMatch);
       if (!card.hidden) count++;
     });
     filters.forEach((button) =>
       button.setAttribute(
         'aria-pressed',
-        String(button.dataset.filter === category),
+        String(button.dataset.filter === activeCategory),
       ),
     );
     const counter = catalog.querySelector('[data-catalog-count]');
     if (counter) counter.textContent = `${count} bentuk`;
+    if (emptyState) emptyState.hidden = count > 0;
     updateImageLoading();
   }
+
   filters.forEach((button) =>
-    button.addEventListener('click', () => filter(button.dataset.filter!)),
+    button.addEventListener('click', () => {
+      activeCategory = button.dataset.filter || 'Semua';
+      applyFilters();
+    }),
   );
+  searchInput?.addEventListener('input', applyFilters);
+
   const requested = new URLSearchParams(window.location.search).get('kategori');
   if (
     requested &&
     Array.from(filters).some((button) => button.dataset.filter === requested) &&
     filters.length
-  )
-    filter(requested);
+  ) {
+    activeCategory = requested;
+    applyFilters();
+  }
 });

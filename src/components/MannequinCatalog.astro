@@ -55,15 +55,31 @@ const visibleCategories = categories.filter(
           </button>
         ))}
       </div>
-      <span class="catalog-count" data-catalog-count aria-live="polite">
-        {selection.length} bentuk
-      </span>
+      <div class="catalog-controls">
+        {selection.length > 12 && (
+          <div class="catalog-search">
+            <input
+              type="search"
+              placeholder="Cari kode LMI atau model..."
+              data-catalog-search
+              aria-label="Cari kode SKU atau nama manekin"
+            />
+          </div>
+        )}
+        <span class="catalog-count" data-catalog-count aria-live="polite">
+          {selection.length} bentuk
+        </span>
+      </div>
     </div>
   )}
 
   <div class="product-grid">
     {selection.map((product, index) => (
-      <article class="product-card" data-category={product.category}>
+      <article
+        class="product-card"
+        data-category={product.category}
+        data-search-text={`${product.id} ${product.name} ${product.category} ${product.finish} ${product.material} ${product.description}`.toLowerCase()}
+      >
         <div class="product-image">
           <span class="product-number">
             {String(index + 1).padStart(2, '0')} / {product.id}
@@ -118,5 +134,8 @@ const visibleCategories = categories.filter(
       </article>
     ))}
   </div>
+  <p class="catalog-empty" data-catalog-empty hidden>
+    Tidak ada model yang cocok dengan kategori atau kata kunci tersebut.
+  </p>
   <p class="catalog-note">{copy.note}</p>
 </section>

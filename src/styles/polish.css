@@ -496,3 +496,62 @@ details:not([open]) > :not(summary) {
     bottom: 10px;
   }
 }
+
+/* Keep multi-category filter toolbar wrapping cleanly alongside SKU search on 103-item catalog. */
+.catalog-toolbar {
+  flex-wrap: wrap;
+  row-gap: 16px;
+}
+
+.catalog-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-inline-start: auto;
+  flex-wrap: wrap;
+}
+
+.catalog-search input {
+  width: min(260px, 100%);
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--line, #ded6ca);
+  background: #faf8f5;
+  color: #1f1e1b;
+  font: inherit;
+  font-size: 13px;
+}
+
+.catalog-search input::placeholder {
+  color: #5f5950;
+}
+
+.catalog-search input:focus-visible {
+  outline: 2px solid #232220;
+  outline-offset: 2px;
+}
+
+.catalog-empty {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--line, #ded6ca);
+  background: #f5f1ea;
+  color: #2c2925;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .catalog-controls {
+    width: 100%;
+    margin-inline-start: 0;
+    justify-content: space-between;
+  }
+
+  .catalog-search {
+    flex: 1 1 200px;
+  }
+
+  .catalog-search input {
+    width: 100%;
+  }
+}
