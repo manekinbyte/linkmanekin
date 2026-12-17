@@ -19,7 +19,7 @@ const configurationError = cmsConfigurationError();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#f7f3eb" />
-    <title>Editor Beranda · Link Manekin</title>
+    <title>Studio CMS · Link Manekin</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body data-authenticated={String(Boolean(user))}>
@@ -31,7 +31,9 @@ const configurationError = cmsConfigurationError();
           <span>Link Manekin<small>Studio editorial</small></span>
         </a>
         <div class="admin-header-actions">
-          {user && <a href="/" target="_blank" rel="noopener">Lihat Halaman Utama ↗</a>}
+          {user && <span class="badge badge-gold">Studio CMS Lengkap</span>}
+          {user && <span class="badge" id="mode-badge">Memuat…</span>}
+          {user && <a href="/" target="_blank" rel="noopener">Lihat Situs ↗</a>}
           {user && <button type="button" class="action action-outline" id="logout">Keluar</button>}
         </div>
       </div>
@@ -40,16 +42,14 @@ const configurationError = cmsConfigurationError();
       <section class="admin-intro" aria-labelledby="admin-title">
         <div>
           <p class="admin-label">Pengelola konten</p>
-          <h1 id="admin-title">CMS Halaman Utama — Link Manekin</h1>
-          {user
-            ? <p class="admin-scope">Cakupan · Halaman Utama <code>/</code> saja</p>
-            : <p>Panel CMS khusus halaman utama (<code>/</code>).</p>}
+          <h1 id="admin-title">Studio Editorial Link Manekin</h1>
+          <p>{user ? 'Beranda, produk, artikel, dan media dalam satu ruang kerja.' : 'Masuk untuk mengelola konten situs.'}</p>
         </div>
         {user && <button type="submit" class="action action-primary" form="editor-form" id="save" disabled>Simpan Perubahan</button>}
       </section>
       <p class="admin-status" id="admin-status" role="status" aria-live="polite">{user ? 'Memuat editor…' : ''}</p>
       <p class="admin-error" id="admin-error" role="alert"></p>
-      <noscript><p>Aktifkan JavaScript untuk membuka editor beranda.</p></noscript>
+      <noscript><p>Aktifkan JavaScript untuk membuka editor.</p></noscript>
       {!user && <section id="login-panel" class="login-panel" aria-labelledby="login-title">
         <div class="login-image">
           <Image src="/images/photos/mannequin-muse.webp" alt="" width={760} height={950} loading="eager" decoding="async" />
@@ -66,21 +66,41 @@ const configurationError = cmsConfigurationError();
           </form>
         </div>
       </section>}
-      {user && <section id="editor-panel" class="editor-layout" aria-label="Penyunting beranda">
-        <nav id="editor-sections" class="editor-sections" aria-label="Bagian beranda"></nav>
-        <div class="editor-main">
-          <form id="editor-form"></form>
+      {user && <div class="studio-layout">
+        <nav id="workspace-nav" class="workspace-nav" aria-label="Ruang kerja" data-lockable></nav>
+        <div class="workspace-area" data-lockable>
+          <section id="workspace-home" aria-label="Penyunting beranda">
+            <nav id="editor-sections" class="editor-sections" aria-label="Bagian beranda"></nav>
+            <form id="editor-form"></form>
+          </section>
+          <section id="workspace-products" aria-label="Produk dan katalog" hidden></section>
+          <section id="workspace-articles" aria-label="Artikel dan SEO" hidden></section>
+          <section id="workspace-media" aria-label="Galeri media" hidden></section>
+          <section id="workspace-backup" aria-label="Backup dan reset" hidden></section>
         </div>
-      </section>}
+      </div>}
     </main>
-    <dialog id="admin-dialog" class="admin-dialog" aria-labelledby="dialog-title">
-      <h2 id="dialog-title">Reset beranda?</h2>
-      <p>Seluruh perubahan pada beranda akan dikembalikan ke konten bawaan.</p>
-      <form method="dialog" class="editor-actions">
-        <button value="cancel" class="action action-outline">Batal</button>
-        <button value="confirm" class="action action-danger">Reset beranda</button>
+    <dialog id="product-dialog" class="admin-dialog editor-dialog" aria-labelledby="product-dialog-title">
+      <form id="product-form" novalidate data-lockable></form>
+    </dialog>
+    <dialog id="media-picker" class="admin-dialog editor-dialog" aria-labelledby="picker-title">
+      <h2 id="picker-title">Pilih gambar</h2>
+      <label for="picker-search">Cari nama berkas</label>
+      <input id="picker-search" type="search" />
+      <div id="picker-grid" class="picker-grid"></div>
+      <form method="dialog" class="editor-actions dialog-actions">
+        <button class="action action-outline">Tutup</button>
       </form>
     </dialog>
+    <dialog id="admin-dialog" class="admin-dialog" aria-labelledby="dialog-title">
+      <h2 id="dialog-title">Konfirmasi</h2>
+      <p id="dialog-message"></p>
+      <form method="dialog" class="editor-actions">
+        <button value="cancel" class="action action-outline">Batal</button>
+        <button value="confirm" class="action action-danger" id="dialog-confirm">Lanjutkan</button>
+      </form>
+    </dialog>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
     <script>
       import '../../scripts/admin';
     </script>

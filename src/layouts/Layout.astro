@@ -5,7 +5,7 @@ import SpecDrawer from '../components/SpecDrawer.astro';
 import WhatsAppQuoteModal from '../components/WhatsAppQuoteModal.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import { getImage } from 'astro:assets';
-import { imageAsset } from '../lib/images';
+import { hasImageAsset, imageAsset } from '../lib/images';
 import '../styles/global.css';
 import '../styles/polish.css';
 import '../styles/content.css';
@@ -64,8 +64,12 @@ const pageImageMap: Record<string, string> = {
   '/artikel/': '/images/lookbook/mannequin-showroom-lookbook-collage.png',
   '/kontak/': '/images/lookbook/premium-mannequin-showroom-moodboard.png',
 };
+const shareImage = image || pageImageMap[path] || '/images/link-manekin-logo.jpeg';
 const [socialImage, brandLogo] = await Promise.all([
-  getImage({ src: imageAsset(image || pageImageMap[path] || '/images/link-manekin-logo.jpeg'), width: 1200, format: 'jpeg', quality: 80 }),
+  // Unggahan CMS dan foto di public/ tidak melewati pipeline aset.
+  hasImageAsset(shareImage)
+    ? getImage({ src: imageAsset(shareImage), width: 1200, format: 'jpeg', quality: 80 })
+    : { src: shareImage },
   getImage({ src: imageAsset('/images/link-manekin-logo.jpeg'), width: 192, format: 'png' }),
 ]);
 const resolvedImage = new URL(socialImage.src, Astro.site);
@@ -142,7 +146,7 @@ if (resolvedBreadcrumbs.length >= 2) {
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': graph,
-});
+}).replace(/</g, '\\u003c');
 const gtmId = (import.meta.env.PUBLIC_GTM_ID || '').trim();
 const gadsId = (import.meta.env.PUBLIC_GOOGLE_ADS_ID || '').trim();
 const hasGtm = /^GTM-[A-Z0-9]+$/i.test(gtmId) && !/^GTM-X+$/i.test(gtmId);

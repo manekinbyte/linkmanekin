@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
-import { articles } from '../data/articles';
+import { readArticlesCatalog } from '../lib/articles-store';
 
-export const prerender = true;
+export const prerender = false;
 
 const staticPages = [
   '/',
@@ -30,7 +30,8 @@ function escapeXml(value: string) {
     .replaceAll("'", '&apos;');
 }
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const articles = await readArticlesCatalog();
   const site = import.meta.env.SITE || 'https://jualmanekin.com';
   const lastmod = new Date().toISOString().slice(0, 10);
 

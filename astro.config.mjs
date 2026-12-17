@@ -27,6 +27,8 @@ export default defineConfig({
         ignored: [
           '**/src/data/homepage.json',
           '**/src/data/homepage.json.*.tmp',
+          '**/src/data/*-cms.json',
+          '**/src/data/*-cms.json.*.tmp',
           '**/public/uploads/homepage/**',
         ],
       },

@@ -1,7 +1,8 @@
-import { randomUUID } from 'node:crypto';
-import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { readFile, readdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { articles } from '../data/articles.ts';
 import { products } from '../data/products.ts';
+import { cacheLifetime, createJsonStore, githubContents, githubSettings, settingsKey, writeAtomic, writeTimeout, type GithubSettings } from './cms-storage.ts';
 import { DEFAULT_HOMEPAGE_CONFIG, type HomepageConfig } from './homepage-defaults.ts';
 import { validateAndNormalizeHomepageConfig } from './homepage-schema.ts';
 
@@ -10,169 +11,61 @@ const uploadsPath = 'public/uploads/homepage';
 export const homepageMediaPath = '/api/cms/media/';
 export const homepageMediaFilename = /^[a-z0-9][a-z0-9._-]{0,120}\.(webp|png|jpe?g|avif)$/;
 export const homepageUploadLimit = 2 * 1024 * 1024;
-const cacheLifetime = 30_000;
-const readTimeout = 2500;
-const writeTimeout = 8000;
 const maxCachedMedia = 12;
 
 const builtInMedia = [...new Set([
   ...products.map(product => product.image),
   '/images/photos/mannequin-muse.webp',
+  ...articles.flatMap(article => [article.image, article.ogImage]),
   ...DEFAULT_HOMEPAGE_CONFIG.lookbook.items.map(item => item.image),
 ])];
 
-function githubSettings() {
-  const token = process.env.CMS_GITHUB_TOKEN;
-  const repo = process.env.CMS_GITHUB_REPO;
-  return token && repo ? {
-    token,
-    repo,
-    branch: process.env.CMS_GITHUB_BRANCH || 'main',
-    path: process.env.CMS_GITHUB_PATH || configPath,
-  } : null;
-}
-
-type GithubSettings = NonNullable<ReturnType<typeof githubSettings>>;
-type CacheEntry<T> = { key: string; value: T; until: number };
-let configCache: CacheEntry<HomepageConfig> | undefined;
-let configRead: { key: string; promise: Promise<HomepageConfig> } | undefined;
-let mediaListCache: CacheEntry<string[]> | undefined;
-let revision = 0;
+let mediaListCache: { key: string; value: string[]; until: number } | undefined;
 const mediaCache = new Map<string, { bytes: Uint8Array<ArrayBuffer>; until: number }>();
 
+const store = createJsonStore<HomepageConfig>({
+  localPath: configPath,
+  githubPath: () => process.env.CMS_GITHUB_PATH || configPath,
+  message: 'chore(cms): update homepage content',
+  parse: parseConfig,
+  fallback: () => structuredClone(DEFAULT_HOMEPAGE_CONFIG),
+});
+
+function mediaSettings() {
+  return githubSettings(process.env.CMS_GITHUB_PATH || configPath);
+}
+
 export function getHomepageStoreMode(): 'github' | 'local' {
-  return githubSettings() ? 'github' : 'local';
+  return store.mode();
 }
 
-function settingsKey(settings: GithubSettings) {
-  return JSON.stringify([settings.repo, settings.branch, settings.path]);
-}
-
-function githubContents(settings: GithubSettings, path: string, options: {
-  accept?: string;
-  body?: Record<string, string>;
-  timeout?: number;
-} = {}) {
-  const resource = [settings.repo, path].map((part) => part.split('/').map(encodeURIComponent).join('/'));
-  const url = new URL('https://api.github.com/repos/' + resource[0] + '/contents/' + resource[1]);
-  if (!options.body) url.searchParams.set('ref', settings.branch);
-
-  return fetch(url, {
-    method: options.body ? 'PUT' : 'GET',
-    headers: {
-      accept: options.accept || 'application/vnd.github+json',
-      authorization: 'Bearer ' + settings.token,
-      'x-github-api-version': '2022-11-28',
-      ...(options.body ? { 'content-type': 'application/json' } : {}),
-    },
-    body: options.body && JSON.stringify(options.body),
-    redirect: 'error',
-    signal: AbortSignal.timeout(options.timeout ?? readTimeout),
-  });
-}
-
+// Konten tersimpan boleh memuat SKU buatan CMS; keberadaannya dicek saat katalog dirender.
 function parseConfig(contents: string): HomepageConfig {
-  const result = validateAndNormalizeHomepageConfig(JSON.parse(contents));
+  const result = validateAndNormalizeHomepageConfig(JSON.parse(contents), { allowUnknownProductIds: true });
   if (!result.ok) throw new Error(result.error);
   return result.data;
 }
 
-async function readGithubConfig(settings: GithubSettings, key: string): Promise<HomepageConfig> {
-  const beforeRead = revision;
-  let config: HomepageConfig;
-  try {
-    const response = await githubContents(settings, settings.path);
-    if (!response.ok) throw new Error('GitHub HTTP ' + response.status);
-    const data = await response.json();
-    if (data.encoding !== 'base64' || typeof data.content !== 'string') throw new Error('Format konten GitHub tidak valid.');
-    config = parseConfig(Buffer.from(data.content, 'base64').toString('utf8'));
-  } catch {
-    config = structuredClone(DEFAULT_HOMEPAGE_CONFIG);
-  }
-
-  if (revision !== beforeRead && configCache?.key === key) return configCache.value;
-  configCache = { key, value: config, until: Date.now() + cacheLifetime };
-  return config;
+export function readHomepageConfig(): Promise<HomepageConfig> {
+  return store.read();
 }
 
-export async function readHomepageConfig(): Promise<HomepageConfig> {
-  const settings = githubSettings();
-  if (!settings) {
-    try {
-      return parseConfig(await readFile(resolve(configPath), 'utf8'));
-    } catch {
-      return structuredClone(DEFAULT_HOMEPAGE_CONFIG);
-    }
-  }
-
-  const key = settingsKey(settings);
-  if (configCache?.key === key && configCache.until > Date.now()) return structuredClone(configCache.value);
-  if (configRead?.key === key) return structuredClone(await configRead.promise);
-
-  const read = { key, promise: readGithubConfig(settings, key) };
-  configRead = read;
-  try {
-    return structuredClone(await read.promise);
-  } finally {
-    if (configRead === read) configRead = undefined;
-  }
+export function readHomepageConfigStrict(): Promise<HomepageConfig> {
+  return store.readStrict();
 }
-
-async function writeAtomic(path: string, data: string | Uint8Array) {
-  await mkdir(dirname(path), { recursive: true });
-  const temporary = path + '.' + randomUUID() + '.tmp';
-  try {
-    await writeFile(temporary, data, { flag: 'wx', flush: true });
-    await rename(temporary, path);
-  } finally {
-    await rm(temporary, { force: true }).catch(() => {});
-  }
-}
-
-async function saveGithubConfig(settings: GithubSettings, contents: string) {
-  for (let attempt = 0; attempt < 2; attempt += 1) {
-    const current = await githubContents(settings, settings.path, { timeout: writeTimeout });
-    const body = {
-      message: 'chore(cms): update homepage content',
-      content: Buffer.from(contents).toString('base64'),
-      branch: settings.branch,
-    };
-
-    if (current.ok) {
-      const data = await current.json();
-      if (typeof data.sha !== 'string' || !data.sha) throw new Error('SHA konten GitHub tidak tersedia.');
-      Object.assign(body, { sha: data.sha });
-    } else if (current.status !== 404) {
-      throw new Error('GitHub HTTP ' + current.status);
-    }
-
-    const saved = await githubContents(settings, settings.path, { body, timeout: writeTimeout });
-    if (saved.ok) return;
-    if (saved.status !== 409 || attempt === 1) throw new Error('GitHub HTTP ' + saved.status);
-  }
-}
-
-let pendingWrite: Promise<unknown> = Promise.resolve();
 
 export function writeHomepageConfig(config: HomepageConfig): Promise<HomepageConfig> {
-  const checked = validateAndNormalizeHomepageConfig(config);
+  const checked = validateAndNormalizeHomepageConfig(config, { allowUnknownProductIds: true });
   if (!checked.ok) return Promise.reject(new Error(checked.error));
+  return store.write(checked.data);
+}
 
-  const write = pendingWrite.then(async () => {
-    const settings = githubSettings();
-    const contents = JSON.stringify(checked.data, null, 2) + '\n';
-    if (settings) {
-      await saveGithubConfig(settings, contents);
-      revision += 1;
-      configCache = { key: settingsKey(settings), value: checked.data, until: Date.now() + cacheLifetime };
-    } else {
-      await writeAtomic(resolve(configPath), contents);
-    }
-    return structuredClone(checked.data);
+export function updateHomepageConfig(mutate: (current: HomepageConfig) => HomepageConfig): Promise<HomepageConfig> {
+  return store.update((current) => {
+    const checked = validateAndNormalizeHomepageConfig(mutate(current), { allowUnknownProductIds: true });
+    if (!checked.ok) throw new Error(checked.error);
+    return checked.data;
   });
-
-  pendingWrite = write.catch(() => {});
-  return write;
 }
 
 export function resetHomepageConfig(): Promise<HomepageConfig> {
@@ -193,7 +86,7 @@ function cacheMedia(key: string, bytes: Uint8Array<ArrayBuffer>) {
 
 export async function uploadHomepageImage(filename: string, bytes: Uint8Array<ArrayBuffer>): Promise<string> {
   if (!homepageMediaFilename.test(filename)) throw new Error('Nama berkas tidak valid.');
-  const settings = githubSettings();
+  const settings = mediaSettings();
   const path = uploadsPath + '/' + filename;
   if (settings) {
     const response = await githubContents(settings, path, {
@@ -214,7 +107,7 @@ export async function uploadHomepageImage(filename: string, bytes: Uint8Array<Ar
 
 export async function readHomepageMedia(filename: string): Promise<Uint8Array<ArrayBuffer> | null> {
   if (!homepageMediaFilename.test(filename)) return null;
-  const settings = githubSettings();
+  const settings = mediaSettings();
   const key = mediaKey(settings, filename);
   const cached = mediaCache.get(key);
   if (cached && cached.until > Date.now()) return cached.bytes;
@@ -265,7 +158,7 @@ async function listUploadedMedia(settings: GithubSettings | null): Promise<strin
 }
 
 export async function listCmsMediaOptions(): Promise<string[]> {
-  const settings = githubSettings();
+  const settings = mediaSettings();
   const prefix = (settings ? settingsKey(settings) : 'local') + '/';
   const uploads = [...await listUploadedMedia(settings)];
   for (const [key, item] of mediaCache) {

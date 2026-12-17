@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ComparisonTable from '../components/ComparisonTable.astro';
 import InlineRfqForm from '../components/InlineRfqForm.astro';
 import MannequinCatalog from '../components/MannequinCatalog.astro';
-import { products } from '../data/products';
+import { bundledProducts as products } from '../lib/bundled-catalog';
 import '../styles/buying-landing.css';
 
 export const prerender = true;

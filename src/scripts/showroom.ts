@@ -1,4 +1,5 @@
-import { products } from '../data/products';
+import type { Product } from '../data/products';
+import { bundledProducts } from '../lib/bundled-catalog';
 import { buildQuote, whatsappUrl } from '../lib/quote.mjs';
 import { updateImageLoading } from './image-loading';
 import { getAdsAttribution, openWhatsAppLead, pushWhatsAppLeadEvent } from './ads-tracking';
@@ -29,6 +30,19 @@ const lineTemplate = document.querySelector<HTMLTemplateElement>(
   '#quote-line-template',
 )!;
 const quoteError = document.querySelector<HTMLElement>('#quote-error')!;
+// Halaman dinamis menyertakan perubahan CMS terbaru di atas katalog saat build.
+const delta: { changed: Product[]; removed: string[] } = JSON.parse(
+  document.querySelector('[data-catalog-delta]')?.textContent || '{"changed":[],"removed":[]}',
+);
+const byProductId = new Map(bundledProducts.map((product) => [product.id, product]));
+delta.removed.forEach((id) => byProductId.delete(id));
+delta.changed.forEach((product) => byProductId.set(product.id, product));
+const products = [...byProductId.values()];
+if (delta.changed.length || delta.removed.length) {
+  lineTemplate.content
+    .querySelector<HTMLSelectElement>('[name=product]')!
+    .replaceChildren(...products.map((p) => new Option(`${p.id} — ${p.name}`, p.id)));
+}
 let selectedProduct = products[0].id;
 
 function text(id: string, value: string) {
@@ -71,11 +85,15 @@ function addLine(productId = products[0].id) {
   const finishSelect = line.querySelector<HTMLSelectElement>('[name=finish]')!;
   const product = products.find((p) => p.id === productId) || products[0];
   productSelect.value = product.id;
-  finishSelect.value = product.finish;
+  const selectFinish = (finish: string) => {
+    if (!Array.from(finishSelect.options).some((option) => option.value === finish)) {
+      finishSelect.add(new Option(finish, finish));
+    }
+    finishSelect.value = finish;
+  };
+  selectFinish(product.finish);
   productSelect.addEventListener('change', () => {
-    finishSelect.value = products.find(
-      (p) => p.id === productSelect.value,
-    )!.finish;
+    selectFinish(products.find((p) => p.id === productSelect.value)!.finish);
     refreshQuote();
   });
   line

@@ -8,13 +8,25 @@ import LookbookGallery from '../components/LookbookGallery.astro';
 import SocialShowcase from '../components/SocialShowcase.astro';
 import ComparisonTable from '../components/ComparisonTable.astro';
 import InlineRfqForm from '../components/InlineRfqForm.astro';
-import { articles } from '../data/articles';
+import { readArticlesCatalog } from '../lib/articles-store';
 import { readHomepageConfig } from '../lib/homepage-store';
+import { readProductsCatalog } from '../lib/products-store';
 import '../styles/rc2.css';
 
 export const prerender = false;
 
-const homepage = await readHomepageConfig();
+const [homepage, catalogProducts, liveArticles] = await Promise.all([
+  readHomepageConfig(),
+  readProductsCatalog(),
+  readArticlesCatalog(),
+]);
+// Produk unggulan yang disembunyikan atau dihapus dilewati; etalase tidak boleh kosong.
+const available = new Set(catalogProducts.map(({ id }) => id));
+const featured = homepage.catalog.featuredProductIds.filter((id) => available.has(id));
+const catalogContent = {
+  ...homepage.catalog,
+  featuredProductIds: featured.length ? featured : catalogProducts.slice(0, 4).map(({ id }) => id),
+};
 const { announcement, sections, manifesto, studio, journal } = homepage;
 
 // The default SEO title is "Jual Manekin Display untuk Butik & Toko Baju".
@@ -49,7 +61,7 @@ const { announcement, sections, manifesto, studio, journal } = homepage;
     </section>
   )}
 
-  {sections.catalog && <MannequinCatalog cmsContent={homepage.catalog} />}
+  {sections.catalog && <MannequinCatalog cmsContent={catalogContent} catalogProducts={catalogProducts} />}
   {sections.finishing && <CustomFinishingSection content={homepage.finishing} />}
   {sections.lookbook && <LookbookGallery content={homepage.lookbook} />}
 
@@ -94,7 +106,7 @@ const { announcement, sections, manifesto, studio, journal } = homepage;
         <a class="inline-link" href={journal.ctaHref}>{journal.ctaLabel}</a>
       </div>
       <div class="article-grid">
-        {articles.slice(0, journal.articleCount).map((article) => (
+        {liveArticles.slice(0, journal.articleCount).map((article) => (
           <article class="article-card">
             <a class="article-card-image" href={`/artikel/${article.slug}/`} aria-label={`Baca ${article.title}`}>
               <img

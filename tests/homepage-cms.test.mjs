@@ -200,15 +200,16 @@ test('GitHub config writes retry with a fresh SHA and immediately update the hom
   assert.equal(JSON.parse(Buffer.from(requests[4].body.content, 'base64').toString()).hero.titleLine1, 'Judul baru');
 });
 
-test('only homepage, admin and CMS APIs render on demand, with crawler isolation', async () => {
+test('only CMS-driven pages, admin and CMS APIs render on demand, with crawler isolation', async () => {
   const pages = await readdir(new URL('../src/pages/', import.meta.url), { recursive: true });
   const dynamic = [];
   for (const path of pages.map(path => path.replaceAll('\\', '/')).filter(path => /\.(astro|ts)$/.test(path))) {
     if (/export\s+const\s+prerender\s*=\s*false\b/.test(await read('../src/pages/' + path))) dynamic.push(path);
   }
   assert.deepEqual(dynamic.sort(), [
-    'admin/index.astro', 'api/cms/homepage.ts', 'api/cms/login.ts', 'api/cms/logout.ts',
-    'api/cms/media/[filename].ts', 'api/cms/reset.ts', 'api/cms/upload.ts', 'index.astro',
+    'admin/index.astro', 'api/cms/articles.ts', 'api/cms/homepage.ts', 'api/cms/login.ts', 'api/cms/logout.ts',
+    'api/cms/media/[filename].ts', 'api/cms/products.ts', 'api/cms/reset.ts', 'api/cms/upload.ts',
+    'artikel/[slug].astro', 'artikel/index.astro', 'index.astro', 'sitemap.xml.ts',
   ]);
   const robots = await read('../public/robots.txt');
   assert.match(robots, /^Disallow:\s*\/admin\s*$/m);

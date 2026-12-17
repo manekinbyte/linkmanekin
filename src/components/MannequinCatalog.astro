@@ -1,5 +1,6 @@
 ---
-import { products, categories } from '../data/products';
+import { categories, type Product } from '../data/products';
+import { bundledProducts } from '../lib/bundled-catalog';
 import Arrow from './Arrow.astro';
 import { DEFAULT_HOMEPAGE_CONFIG, type HomepageConfig } from '../lib/homepage-defaults';
 
@@ -9,13 +10,23 @@ interface Props {
   ids?: string[];
   heading?: boolean;
   cmsContent?: HomepageConfig['catalog'];
+  catalogProducts?: Product[];
 }
 
-const { limit, category, ids, heading = true, cmsContent } = Astro.props;
+const { limit, category, ids, heading = true, cmsContent, catalogProducts = bundledProducts } = Astro.props;
+
+// Hanya selisih terhadap katalog saat build yang dikirim ke browser.
+const bundled = new Map(bundledProducts.map((product) => [product.id, JSON.stringify(product)]));
+const liveIds = new Set(catalogProducts.map(({ id }) => id));
+const changed = catalogProducts.filter((product) => bundled.get(product.id) !== JSON.stringify(product));
+const removed = [...bundled.keys()].filter((id) => !liveIds.has(id));
+const catalogDelta = changed.length || removed.length
+  ? JSON.stringify({ changed, removed }).replace(/</g, '\\u003c')
+  : '';
 const copy = cmsContent ?? DEFAULT_HOMEPAGE_CONFIG.catalog;
 const featuredIds = cmsContent?.featuredProductIds;
 const showToolbar = cmsContent?.showToolbar ?? (!category && !ids);
-const filteredProducts = products
+const filteredProducts = catalogProducts
   .filter((product) => !category || product.category === category)
   .filter((product) => !ids || ids.includes(product.id));
 const selection = (featuredIds
@@ -93,7 +104,7 @@ const visibleCategories = categories.filter(
               src={product.image}
               width="650"
               height="800"
-              alt={`${product.image.startsWith('/images/photos/') ? 'Foto' : 'Ilustrasi'} ${product.name}, ${product.description.toLowerCase()}`}
+              alt={`${/^\/(images\/photos|api\/cms\/media)\//.test(product.image) ? 'Foto' : 'Ilustrasi'} ${product.name}, ${product.description.toLowerCase()}`}
               loading="lazy"
               decoding="async"
             />
@@ -126,14 +137,15 @@ const visibleCategories = categories.filter(
         </div>
         <div class="product-meta">
           <span>
-            {product.dimensions[0].label}{' '}
-            <strong>{product.dimensions[0].value} cm</strong>
+            {product.dimensions[0]?.label}{' '}
+            <strong>{product.dimensions[0]?.value} cm</strong>
           </span>
           <button data-spec-open={product.id}>Lihat ukuran</button>
         </div>
       </article>
     ))}
   </div>
+  {catalogDelta && <script is:inline type="application/json" data-catalog-delta set:html={catalogDelta} />}
   <p class="catalog-empty" data-catalog-empty hidden>
     Tidak ada model yang cocok dengan kategori atau kata kunci tersebut.
   </p>

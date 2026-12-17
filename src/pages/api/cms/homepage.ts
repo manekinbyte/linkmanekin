@@ -1,21 +1,29 @@
 import type { APIRoute } from 'astro';
-import { products } from '../../../data/products';
 import { cmsError, cmsJson, requireCmsUser } from '../../../lib/cms-auth';
 import { validateAndNormalizeHomepageConfig } from '../../../lib/homepage-schema';
-import { getHomepageStoreMode, listCmsMediaOptions, readHomepageConfig, writeHomepageConfig } from '../../../lib/homepage-store';
+import { getHomepageStoreMode, listCmsMediaOptions, readHomepageConfigStrict, writeHomepageConfig } from '../../../lib/homepage-store';
 import { hasImageAsset, imageAsset } from '../../../lib/images';
+import { readProductsCatalog } from '../../../lib/products-store';
 
 export const prerender = false;
 
-const productOptions = products.map(({ id, name, category, image }) => ({ id, name, category, image }));
+async function productOptions() {
+  const catalog = await readProductsCatalog({ includeHidden: true });
+  return catalog.map(({ id, name, category, image }) => ({ id, name, category, image }));
+}
 
 export const GET: APIRoute = async (context) => {
   const error = requireCmsUser(context);
   if (error) return error;
 
-  const [config, mediaLibrary] = await Promise.all([readHomepageConfig(), listCmsMediaOptions()]);
+  let config, products, mediaLibrary;
+  try {
+    [config, products, mediaLibrary] = await Promise.all([readHomepageConfigStrict(), productOptions(), listCmsMediaOptions()]);
+  } catch {
+    return cmsError('Gagal memuat konten beranda.', 502);
+  }
   const mediaPreviews = Object.fromEntries(mediaLibrary.filter(hasImageAsset).map(path => [path, imageAsset(path).src]));
-  return cmsJson({ ok: true, mode: getHomepageStoreMode(), config, products: productOptions, mediaLibrary, mediaPreviews });
+  return cmsJson({ ok: true, mode: getHomepageStoreMode(), config, products, mediaLibrary, mediaPreviews });
 };
 
 export const PUT: APIRoute = async (context) => {
@@ -29,7 +37,8 @@ export const PUT: APIRoute = async (context) => {
     return cmsError('Data beranda harus berupa JSON yang valid.', 400);
   }
 
-  const parsed = validateAndNormalizeHomepageConfig(input);
+  const productIds = (await productOptions()).map(({ id }) => id);
+  const parsed = validateAndNormalizeHomepageConfig(input, { productIds });
   if (!parsed.ok) return cmsError(parsed.error, 400);
 
   try {

@@ -77,7 +77,18 @@ function record(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
-function normalize(value: unknown, fallback: unknown, key: string): unknown {
+export const productIdPattern = /^[A-Za-z0-9_-]{2,32}$/;
+
+export type HomepageValidationOptions = {
+  /** ID tambahan (SKU buatan CMS) yang sah selain katalog bawaan. */
+  productIds?: Iterable<string>;
+  /** Terima ID berformat benar tanpa mengecek katalog (dipakai untuk konten tersimpan). */
+  allowUnknownProductIds?: boolean;
+};
+
+type ProductIdCheck = (id: string) => boolean;
+
+function normalize(value: unknown, fallback: unknown, key: string, isProduct: ProductIdCheck): unknown {
   if (key === 'articleCount') {
     const count = typeof value === 'string' && value.trim() ? Number(value) : value;
     return typeof count === 'number' && Number.isFinite(count)
@@ -86,20 +97,20 @@ function normalize(value: unknown, fallback: unknown, key: string): unknown {
   }
   if (key === 'featuredProductIds') {
     if (!Array.isArray(value)) return fallback;
-    const ids = [...new Set(value.slice(0, 100).filter(id => typeof id === 'string' && productIds.has(id)))];
+    const ids = [...new Set(value.slice(0, 100).filter(id => typeof id === 'string' && isProduct(id)))];
     return ids.length ? ids : fallback;
   }
   if (Array.isArray(fallback)) {
     if (!Array.isArray(value)) return structuredClone(fallback);
     const items = value.slice(0, arrayLimits[key] ?? 12)
       .filter(item => record(fallback[0]) ? record(item) : typeof item === 'string' && !!item.trim())
-      .map((item, index) => normalize(item, fallback[index] ?? fallback[0], ''));
+      .map((item, index) => normalize(item, fallback[index] ?? fallback[0], '', isProduct));
     return items.length ? items : structuredClone(fallback);
   }
   if (record(fallback)) {
     const input = record(value) ? value : {};
     return Object.fromEntries(Object.entries(fallback).map(([name, original]) => [
-      name, normalize(Object.hasOwn(input, name) ? input[name] : undefined, original, name),
+      name, normalize(Object.hasOwn(input, name) ? input[name] : undefined, original, name, isProduct),
     ]));
   }
   if (typeof fallback === 'boolean') return typeof value === 'boolean' ? value : fallback;
@@ -120,7 +131,7 @@ function normalize(value: unknown, fallback: unknown, key: string): unknown {
   return String(value).trim().slice(0, limit);
 }
 
-export function validateAndNormalizeHomepageConfig(input: unknown):
+export function validateAndNormalizeHomepageConfig(input: unknown, options: HomepageValidationOptions = {}):
   { ok: true; data: HomepageConfig } | { ok: false; error: string } {
   if (!record(input) || input.version !== 1) {
     return { ok: false, error: 'Format konten halaman utama harus menggunakan versi 1.' };
@@ -131,5 +142,8 @@ export function validateAndNormalizeHomepageConfig(input: unknown):
     }
   }
   // Every returned property is constructed from the typed seed's shape.
-  return { ok: true, data: normalize(input, DEFAULT_HOMEPAGE_CONFIG, '') as HomepageConfig };
+  const extraIds = new Set(options.productIds);
+  const isProduct: ProductIdCheck = (id) =>
+    productIds.has(id) || extraIds.has(id) || (!!options.allowUnknownProductIds && productIdPattern.test(id));
+  return { ok: true, data: normalize(input, DEFAULT_HOMEPAGE_CONFIG, '', isProduct) as HomepageConfig };
 }
