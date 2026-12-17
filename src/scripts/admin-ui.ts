@@ -1,4 +1,5 @@
 import { sanitizeImageSrc } from '../lib/homepage-schema';
+import { prepareUpload } from '../lib/image-shrink';
 
 /** State bersama antar-workspace. */
 export const media = { library: [] as string[], previews: {} as Record<string, string> };
@@ -150,9 +151,8 @@ export async function uploadImage(file: File): Promise<string> {
   if (!['image/jpeg', 'image/png', 'image/webp', 'image/avif'].includes(file.type)) {
     throw new Error(`${file.name}: format harus JPEG, PNG, WebP, atau AVIF.`);
   }
-  if (file.size > uploadLimit) throw new Error(`${file.name}: ukuran gambar maksimal 2 MiB.`);
   const data = new FormData();
-  data.append('file', file);
+  data.append('file', await prepareUpload(file, uploadLimit));
   const { url } = await api<{ url: string }>('upload', 'POST', data);
   if (!media.library.includes(url)) media.library.push(url);
   return url;
@@ -167,7 +167,7 @@ export function dropZone(id: string, multiple: boolean, onFiles: (files: File[])
   input.accept = 'image/jpeg,image/png,image/webp,image/avif';
   const label = create('label', multiple ? 'Tarik gambar ke sini atau pilih berkas' : 'Unggah gambar (tarik ke sini atau pilih)');
   label.htmlFor = id;
-  zone.append(label, input, create('p', 'JPEG, PNG, WebP, atau AVIF · maksimal 2 MiB', 'editor-note'));
+  zone.append(label, input, create('p', 'JPEG, PNG, WebP, atau AVIF · foto di atas 2 MiB dikecilkan otomatis', 'editor-note'));
   input.addEventListener('change', () => {
     const files = [...(input.files ?? [])];
     input.value = '';
