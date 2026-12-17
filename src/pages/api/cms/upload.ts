@@ -1,7 +1,14 @@
 import type { APIRoute } from 'astro';
 import { randomBytes } from 'node:crypto';
 import { cmsError, cmsJson, requireCmsUser } from '../../../lib/cms-auth';
-import { homepageUploadLimit, imageExtension, uploadHomepageImage } from '../../../lib/homepage-store';
+import { handleCms } from '../../../lib/cms-api';
+import { CmsInputError } from '../../../lib/cms-storage';
+import { readArticlesCmsConfigStrict } from '../../../lib/articles-store';
+import {
+  deleteHomepageImage, homepageMediaFilename, homepageMediaPath, homepageUploadLimit,
+  imageExtension, readHomepageConfigStrict, referencesMedia, uploadHomepageImage,
+} from '../../../lib/homepage-store';
+import { readProductsCmsConfigStrict } from '../../../lib/products-store';
 
 export const prerender = false;
 
@@ -58,4 +65,23 @@ export const POST: APIRoute = async (context) => {
   } catch {
     return cmsError('Gagal menyimpan gambar.', 500);
   }
+};
+
+export const DELETE: APIRoute = async (context) => {
+  const error = requireCmsUser(context, true);
+  if (error) return error;
+  const filename = context.url.searchParams.get('filename') ?? '';
+  if (!homepageMediaFilename.test(filename)) return cmsError('Nama berkas gambar tidak valid.', 400);
+
+  return handleCms('Gagal menghapus gambar.', async () => {
+    // Pembacaan strict: bila sumber konten tidak bisa dibaca, jangan hapus apa pun.
+    const configs = await Promise.all([
+      readHomepageConfigStrict(), readProductsCmsConfigStrict(), readArticlesCmsConfigStrict(),
+    ]);
+    if (referencesMedia(configs, homepageMediaPath + filename)) {
+      throw new CmsInputError('Gambar ini masih dipakai di beranda, produk, atau artikel. Ganti gambar pada konten tersebut terlebih dahulu.', 409);
+    }
+    await deleteHomepageImage(filename);
+    return cmsJson({ ok: true, filename });
+  });
 };

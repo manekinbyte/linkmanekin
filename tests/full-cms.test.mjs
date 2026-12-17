@@ -22,6 +22,8 @@ import {
   deleteOrHideCmsProduct,
   mergeProductsCatalog,
   readProductsCatalog,
+  readProductsCmsConfig,
+  resetCmsProductOverride,
   upsertCmsProduct,
   validateAndNormalizeProductsCms,
   validateProduct,
@@ -137,6 +139,39 @@ test('product create, edit, hide, restore and delete persist; base SKUs are only
   await deleteOrHideCmsProduct('NEW-001', 'delete');
   assert.deepEqual(await readProductsCatalog(), products);
   await assert.rejects(deleteOrHideCmsProduct('NOPE-1', 'hide'), /tidak ditemukan/);
+});
+
+test('resetting an override restores the base SKU and rejects unknown or custom SKUs', async () => {
+  const [base] = products;
+  await upsertCmsProduct({ ...base, name: 'Nama Sementara', dimensions: [{ label: 'Tinggi', value: 150 }] });
+  await deleteOrHideCmsProduct(base.id, 'hide');
+  const config = await resetCmsProductOverride(base.id);
+  assert.equal(config.overrides[base.id], undefined);
+  assert.deepEqual(config.hiddenIds, [base.id], 'status tampil tidak ikut direset');
+  assert.deepEqual((await readProductsCatalog({ includeHidden: true }))[0], base);
+  await deleteOrHideCmsProduct(base.id, 'restore');
+  await assert.rejects(resetCmsProductOverride('NOPE-1'), { status: 404, message: 'Produk bawaan tidak ditemukan.' });
+  await assert.rejects(resetCmsProductOverride('NEW-001'), /tidak ditemukan/);
+  assert.deepEqual((await readProductsCmsConfig()).overrides, {});
+});
+
+test('the public catalog renders live CMS data on demand', async () => {
+  const source = await readFile(new URL('../src/pages/katalog.astro', import.meta.url), 'utf8');
+  assert.match(source, /export const prerender = false;/);
+  assert.match(source, /await readProductsCatalog\(\)/);
+  assert.match(source, /catalogProducts=\{liveProducts\}/);
+  assert.doesNotMatch(source, /101 (STUDIO|foto)/);
+});
+
+test('spec drawer only calls SVG artwork an illustration', async () => {
+  const read = (path) => readFile(new URL(`../src/${path}`, import.meta.url), 'utf8');
+  const [drawer, script] = await Promise.all([read('components/SpecDrawer.astro'), read('scripts/showroom.ts')]);
+  assert.match(drawer, /id="spec-note"/);
+  assert.doesNotMatch(drawer, /ilustrasi/i);
+  assert.match(script, /endsWith\('\.svg'\)/);
+  assert.match(script, /illustration \? 'Ilustrasi' : 'Foto'/);
+  assert.match(script, /Visual ini adalah ilustrasi kategori/);
+  assert.doesNotMatch(script, /Visual adalah ilustrasi koleksi/);
 });
 
 test('concurrent product writes do not overwrite each other', async () => {

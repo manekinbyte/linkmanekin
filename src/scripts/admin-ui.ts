@@ -158,16 +158,21 @@ export async function uploadImage(file: File): Promise<string> {
   return url;
 }
 
-export function dropZone(id: string, multiple: boolean, onFiles: (files: File[]) => void) {
+export function dropZone(
+  id: string,
+  multiple: boolean,
+  onFiles: (files: File[]) => void,
+  copy: { label?: string; note?: string } = {},
+) {
   const zone = create('div', '', 'drop-zone');
   const input = create('input');
   input.type = 'file';
   input.id = id;
   input.multiple = multiple;
   input.accept = 'image/jpeg,image/png,image/webp,image/avif';
-  const label = create('label', multiple ? 'Tarik gambar ke sini atau pilih berkas' : 'Unggah gambar (tarik ke sini atau pilih)');
+  const label = create('label', copy.label ?? (multiple ? 'Tarik gambar ke sini atau pilih berkas' : 'Unggah gambar (tarik ke sini atau pilih)'));
   label.htmlFor = id;
-  zone.append(label, input, create('p', 'JPEG, PNG, WebP, atau AVIF · foto di atas 2 MiB dikecilkan otomatis', 'editor-note'));
+  zone.append(label, input, create('p', copy.note ?? 'JPEG, PNG, WebP, atau AVIF · foto besar (hingga 25 MiB) otomatis dikecilkan', 'editor-note'));
   input.addEventListener('change', () => {
     const files = [...(input.files ?? [])];
     input.value = '';
@@ -217,7 +222,10 @@ export function pickMedia(onPick: (url: string) => void) {
 }
 
 /** Pratinjau, tombol galeri, dan unggah untuk sebuah input URL gambar. */
-export function imageControls(input: HTMLInputElement) {
+export function imageControls(
+  input: HTMLInputElement,
+  options: { photoFirst?: boolean; uploadLabel?: string; uploadNote?: string } = {},
+) {
   const box = create('div', '', 'image-controls');
   const preview = create('img', '', 'image-preview');
   preview.alt = 'Pratinjau gambar';
@@ -243,8 +251,9 @@ export function imageControls(input: HTMLInputElement) {
       choose(await uploadImage(file));
       toast('Gambar terunggah.');
     });
-  });
-  box.append(preview, pick, zone);
+  }, { label: options.uploadLabel, note: options.uploadNote });
+  if (options.photoFirst) box.append(preview, zone, pick, field('URL foto (otomatis terisi setelah unggah)', input));
+  else box.append(preview, pick, zone);
   refresh();
   return box;
 }

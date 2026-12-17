@@ -10,6 +10,7 @@ import {
   mergeProductsCatalog,
   productCategories,
   readProductsCmsConfigStrict,
+  resetCmsProductOverride,
   upsertCmsProduct,
   validateAndNormalizeProductsCms,
   writeProductsCmsConfig,
@@ -77,6 +78,7 @@ export const PUT: APIRoute = async (context) => {
     if (typeof body.hidden === 'boolean') {
       return payload(await deleteOrHideCmsProduct(body.id, body.hidden ? 'hide' : 'restore'));
     }
+    if (body.resetOverride === true) return payload(await resetCmsProductOverride(body.id));
     throw new CmsInputError('Tidak ada perubahan yang diminta.');
   });
 };

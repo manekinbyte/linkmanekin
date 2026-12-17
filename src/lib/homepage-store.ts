@@ -1,8 +1,8 @@
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, unlink } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { articles } from '../data/articles.ts';
 import { products } from '../data/products.ts';
-import { cacheLifetime, createJsonStore, githubContents, githubSettings, settingsKey, writeAtomic, writeTimeout, type GithubSettings } from './cms-storage.ts';
+import { cacheLifetime, CmsInputError, createJsonStore, githubContents, githubSettings, settingsKey, writeAtomic, writeTimeout, type GithubSettings } from './cms-storage.ts';
 import { DEFAULT_HOMEPAGE_CONFIG, type HomepageConfig } from './homepage-defaults.ts';
 import { validateAndNormalizeHomepageConfig } from './homepage-schema.ts';
 
@@ -103,6 +103,52 @@ export async function uploadHomepageImage(filename: string, bytes: Uint8Array<Ar
   }
   cacheMedia(mediaKey(settings, filename), bytes);
   return homepageMediaPath + filename;
+}
+
+/** Cocokkan path URL secara utuh di setiap nilai string, agar nama yang mirip (.jpg/.jpeg) tidak tertukar. */
+export function referencesMedia(value: unknown, url: string): boolean {
+  if (typeof value === 'string') {
+    try {
+      return decodeURIComponent(new URL(value, 'https://cms.invalid').pathname) === url;
+    } catch {
+      return false;
+    }
+  }
+  return value !== null && typeof value === 'object' && Object.values(value).some((entry) => referencesMedia(entry, url));
+}
+
+export async function deleteHomepageImage(filename: string): Promise<void> {
+  if (!homepageMediaFilename.test(filename)) throw new CmsInputError('Nama berkas gambar tidak valid.');
+  const settings = mediaSettings();
+  const path = uploadsPath + '/' + filename;
+  const missing = () => new CmsInputError('Gambar tidak ditemukan.', 404);
+
+  if (settings) {
+    for (let attempt = 0; ; attempt += 1) {
+      const current = await githubContents(settings, path, { timeout: writeTimeout });
+      if (current.status === 404) throw missing();
+      if (!current.ok) throw new Error('GitHub HTTP ' + current.status);
+      const { sha } = await current.json();
+      if (typeof sha !== 'string' || !sha) throw new Error('SHA konten GitHub tidak tersedia.');
+      const removed = await githubContents(settings, path, {
+        method: 'DELETE',
+        body: { message: 'chore(cms): delete uploaded image', sha, branch: settings.branch },
+        timeout: writeTimeout,
+      });
+      if (removed.ok) break;
+      if (removed.status !== 409 || attempt === 1) throw new Error('GitHub HTTP ' + removed.status);
+    }
+  } else {
+    try {
+      await unlink(resolve(path));
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') throw missing();
+      throw error;
+    }
+  }
+
+  mediaCache.delete(mediaKey(settings, filename));
+  if (mediaListCache) mediaListCache.value = mediaListCache.value.filter((name) => name !== filename);
 }
 
 export async function readHomepageMedia(filename: string): Promise<Uint8Array<ArrayBuffer> | null> {

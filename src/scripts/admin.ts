@@ -15,7 +15,8 @@ const workspaces: [Workspace, string][] = [
   ['backup', 'Backup & Reset'],
 ];
 
-let active: Workspace = 'home';
+const requestedTab = new URLSearchParams(location.search).get('tab');
+let active: Workspace = workspaces.find(([key]) => key === requestedTab)?.[0] ?? 'home';
 let loaded = false;
 
 const hasUnsaved = () => isHomepageDirty() || isProductEditorDirty() || isArticleEditorDirty();
@@ -45,7 +46,7 @@ function initStudio() {
   });
   initHomepage();
   initCatalog();
-  show('home');
+  show(active);
 
   void runTask(async () => {
     const [home, products, articles] = await Promise.all([

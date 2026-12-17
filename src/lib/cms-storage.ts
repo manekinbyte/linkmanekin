@@ -31,6 +31,7 @@ export function settingsKey(settings: GithubSettings) {
 export function githubContents(settings: GithubSettings, path: string, options: {
   accept?: string;
   body?: Record<string, string>;
+  method?: 'DELETE';
   timeout?: number;
 } = {}) {
   const resource = [settings.repo, path].map((part) => part.split('/').map(encodeURIComponent).join('/'));
@@ -38,7 +39,7 @@ export function githubContents(settings: GithubSettings, path: string, options: 
   if (!options.body) url.searchParams.set('ref', settings.branch);
 
   return fetch(url, {
-    method: options.body ? 'PUT' : 'GET',
+    method: options.method ?? (options.body ? 'PUT' : 'GET'),
     headers: {
       accept: options.accept || 'application/vnd.github+json',
       authorization: 'Bearer ' + settings.token,

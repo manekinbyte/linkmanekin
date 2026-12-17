@@ -79,6 +79,14 @@ export async function upsertCmsProduct(input: unknown, options: { isNew?: boolea
   });
 }
 
+/** Buang suntingan CMS pada SKU bawaan; status tersembunyi/unggulan tidak disentuh. */
+export async function resetCmsProductOverride(id: string): Promise<ProductsCmsConfig> {
+  if (!products.some((product) => product.id === id)) throw new CmsInputError('Produk bawaan tidak ditemukan.', 404);
+  return change((config) => {
+    delete config.overrides[id];
+  });
+}
+
 export async function deleteOrHideCmsProduct(id: string, mode: 'hide' | 'restore' | 'delete'): Promise<ProductsCmsConfig> {
   return change((config) => {
     if (!exists(config, id)) throw new CmsInputError('Produk tidak ditemukan.', 404);

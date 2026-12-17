@@ -3,7 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import MannequinCatalog from '../components/MannequinCatalog.astro';
 import ComparisonTable from '../components/ComparisonTable.astro';
 import InlineRfqForm from '../components/InlineRfqForm.astro';
+import { readProductsCatalog } from '../lib/products-store';
 import '../styles/buying-landing.css';
+
+export const prerender = false;
+
+const liveProducts = await readProductsCatalog();
 ---
 
 <Layout
@@ -11,7 +16,7 @@ import '../styles/buying-landing.css';
   description="Jelajahi manekin sports, casual, dressmaker, hangers, dan racks. Bandingkan ukuran referensi, material, kategori, lalu susun penawaran multi-item melalui WhatsApp."
 >
   <section class="section-shell page-intro">
-    <p class="eyebrow">THE FORM INDEX / LINK MANEKIN · 101 STUDIO SKU</p>
+    <p class="eyebrow">THE FORM INDEX / LINK MANEKIN · {liveProducts.length} SKU</p>
     <h1>
       Bandingkan bentuk.
       <br />
@@ -19,7 +24,7 @@ import '../styles/buying-landing.css';
     </h1>
     <div class="intro-bottom">
       <p>
-        Jelajahi 101 foto produk asli studio plus fixture display — dari
+        Jelajahi {liveProducts.length} produk &amp; fixture display studio — dari
         sports, casual, kids, torso cermin, atelier linen, hingga display
         kepala hijab &amp; millinery. Filter kategori atau cari kode LMI, buka
         tabel ukuran, lalu susun penawaran multi-item.
@@ -35,7 +40,7 @@ import '../styles/buying-landing.css';
     <a href="/jual-manekin-tangerang/">Toko Manekin Tangerang</a>
     <a href="/manekin-hijab-gamis/">Manekin Hijab dan Gamis</a>
   </nav>
-  <MannequinCatalog heading={false} />
+  <MannequinCatalog heading={false} catalogProducts={liveProducts} />
   <ComparisonTable
     eyebrow="PANDUAN KATALOG"
     heading="Cara cek daftar harga manekin"

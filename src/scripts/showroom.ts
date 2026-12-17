@@ -175,7 +175,14 @@ document
       text('spec-material', product.material);
       const img = document.querySelector<HTMLImageElement>('#spec-image')!;
       img.src = product.image;
-      img.alt = `Ilustrasi ${product.name}`;
+      const illustration = product.image.toLowerCase().endsWith('.svg');
+      img.alt = `${illustration ? 'Ilustrasi' : 'Foto'} ${product.name}`;
+      const specNote = document.getElementById('spec-note');
+      if (specNote) {
+        specNote.textContent = illustration
+          ? 'Dimensi referensi (cm). Pilihan base dan stok dikonfirmasi saat penawaran. Visual ini adalah ilustrasi kategori.'
+          : 'Dimensi referensi (cm). Toleransi pengukuran, pilihan base, dan stok dikonfirmasi saat penawaran.';
+      }
       const tbody = document.getElementById('spec-measurements')!;
       tbody.replaceChildren();
       product.dimensions.forEach((dimension) => {

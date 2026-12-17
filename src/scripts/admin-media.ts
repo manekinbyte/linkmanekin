@@ -1,4 +1,7 @@
-import { action, byId, create, dropZone, field, media, mediaName, runTask, textInput, thumbnail, toast, uploadImage } from './admin-ui';
+import {
+  action, api, byId, confirmDialog, create, dropZone, field, media, mediaName, runTask,
+  textInput, thumbnail, toast, uploadImage,
+} from './admin-ui';
 
 let query = '';
 let source = 'all';
@@ -68,6 +71,20 @@ function drawMedia() {
     });
     copy.setAttribute('aria-label', 'Salin URL ' + mediaName(url));
     tools.append(copy);
+    if (isUpload(url)) {
+      const remove = action('Hapus', async () => {
+        if (!await confirmDialog('Hapus gambar unggahan?', `Gambar "${mediaName(url)}" akan dihapus dari galeri.`, 'Hapus gambar')) return;
+        await runTask(async () => {
+          await api('upload?filename=' + encodeURIComponent(mediaName(url)), 'DELETE');
+          media.library = media.library.filter((entry) => entry !== url);
+          delete media.previews[url];
+          renderMedia();
+          toast('Gambar dihapus.');
+        });
+      }, 'action-danger');
+      remove.setAttribute('aria-label', 'Hapus ' + mediaName(url));
+      tools.append(remove);
+    }
     card.append(thumbnail(url, mediaName(url)), body, tools);
     return card;
   }));

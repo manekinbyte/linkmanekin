@@ -209,7 +209,7 @@ test('only CMS-driven pages, admin and CMS APIs render on demand, with crawler i
   assert.deepEqual(dynamic.sort(), [
     'admin/index.astro', 'api/cms/articles.ts', 'api/cms/homepage.ts', 'api/cms/login.ts', 'api/cms/logout.ts',
     'api/cms/media/[filename].ts', 'api/cms/products.ts', 'api/cms/reset.ts', 'api/cms/upload.ts',
-    'artikel/[slug].astro', 'artikel/index.astro', 'index.astro', 'sitemap.xml.ts',
+    'artikel/[slug].astro', 'artikel/index.astro', 'index.astro', 'katalog.astro', 'sitemap.xml.ts',
   ]);
   const robots = await read('../public/robots.txt');
   assert.match(robots, /^Disallow:\s*\/admin\s*$/m);
