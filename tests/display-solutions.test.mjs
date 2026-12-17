@@ -66,7 +66,7 @@ test('display solutions page exposes three bundles and a direct WhatsApp CTA', a
     assert.ok(source.includes(tier), `missing bundle tier: ${tier}`);
   }
   assert.ok(source.includes('https://wa.me/'));
-  assert.ok(source.includes("const phone = '628567840534'"));
+  assert.ok(source.includes("const phone = '6285139148009'"));
   assert.match(styles, /min-height:\s*48px|height:\s*48px|--touch:\s*48px/);
 });
 

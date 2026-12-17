@@ -50,7 +50,7 @@ for (const page of pages) {
     assert.match(source, /'@type': 'FAQPage'/);
     assert.match(source, /<script type="application\/ld\+json" set:html=\{faqSchema\}/);
     assert.match(source, /<details>\s*<summary>\{question\}<\/summary>\s*<p>\{answer\}<\/p>/);
-    const message = source.match(/https:\/\/wa\.me\/628567840534\?text=\$\{encodeURIComponent\(("[^"]+")\)\}/)?.[1];
+    const message = source.match(/https:\/\/wa\.me\/6285139148009\?text=\$\{encodeURIComponent\(("[^"]+")\)\}/)?.[1];
     assert.ok(message && JSON.parse(message).startsWith('Halo Link Manekin,'));
     if (page.slug === 'grosir-manekin') {
       for (const field of ['Nama perusahaan', 'Jenis manekin', 'Jumlah unit', 'Finishing', 'Kota pengiriman']) {
@@ -58,7 +58,7 @@ for (const page of pages) {
       }
     }
     assert.ok(source.includes(`href={whatsapp} target="_blank" rel="noopener noreferrer">${page.cta}</a>`));
-    assert.doesNotMatch(source, /813-8989-6052|62813/);
+    assert.doesNotMatch(source, /813-8989-6052|62813|856-7840-534|628567840534/);
   });
 }
 

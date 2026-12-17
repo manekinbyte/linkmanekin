@@ -21,7 +21,7 @@ for (const [slug, names] of Object.entries(pages)) {
   });
 }
 
-test('PhotoGrid tells visitors the pictures are illustrations', async () => {
+test('PhotoGrid tells visitors the pictures are real studio photos', async () => {
   const source = await readFile(url('src/components/PhotoGrid.astro'), 'utf8');
-  assert.match(source, /Gambar ilustrasi\./);
+  assert.match(source, /Foto studio unit Link Manekin\./);
 });
